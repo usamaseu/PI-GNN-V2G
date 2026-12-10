@@ -76,3 +76,7 @@ The frozen test output reports 53 windows / 5,088 intervals and 20.0428% departu
 ## License
 
 No open-source license is asserted for this research code or the included checkpoint. Unless a separate license is added by the rights holder, all rights remain with the authors/owners. Third-party datasets retain their own terms; see [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md).
+
+## Figure data and final tables
+
+Normalized numerical source tables for Figures 1–17 are in [`results/figure_data/`](results/figure_data/), with provenance and status in `Figure_Data_Index.csv`. The 20 final numerical tables are in [`results/tables/`](results/tables/). Manuscript-reported values are kept distinct from frozen-test and corrected-validation records; unavailable and non-comparable results remain labeled. No new experiments were run to prepare these tables.

@@ -1,0 +1,6 @@
+policy,native_SimBench_fixed_RES_injection_MWh,renewable_available_MWh,renewable_utilized_MWh,renewable_curtailed_MWh,renewable_utilization_pct,status
+Background_only,6.52573964255775,,,,,"FIXED_INJECTION_ONLY; potential availability and curtailment are not represented, so utilization is not identifiable"
+B1_Reconstructed_Baseline,6.52573964255775,,,,,"FIXED_INJECTION_ONLY; potential availability and curtailment are not represented, so utilization is not identifiable"
+Point30B1_Deadline_Aware,6.52573964255775,,,,,"FIXED_INJECTION_ONLY; potential availability and curtailment are not represented, so utilization is not identifiable"
+Point30B2_V2G_Corrected,6.52573964255775,,,,,"FIXED_INJECTION_ONLY; potential availability and curtailment are not represented, so utilization is not identifiable"
+Point30B4_PeakAware,6.52573964255775,,,,,"FIXED_INJECTION_ONLY; potential availability and curtailment are not represented, so utilization is not identifiable"

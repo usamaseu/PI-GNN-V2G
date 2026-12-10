@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_RAM_PREFLIGHT",
+  "available_before_import_GiB": 2.2229347229003906,
+  "required_preimport_GiB": 3.3409999999999997,
+  "safety_floor_GiB": 2.3,
+  "completed_intervals": [],
+  "pending_intervals": [
+    58,
+    59,
+    60,
+    61,
+    84
+  ],
+  "schedule_sha256": "92b58112799826353f9dfed51473470045a6b05f79715eabeb63677f1a78ad33",
+  "resume_command": "Not portable: requires external project datasets and original native AC environment; no resume execution is included in this repository."
+}

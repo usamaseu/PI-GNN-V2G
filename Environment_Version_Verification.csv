@@ -1,0 +1,16 @@
+package,pinned_version,verified_python_312_environment_version,match,status
+Python,3.12.10,3.12.10,True,VERIFIED
+torch,2.7.1+cu128,2.7.1+cu128,True,VERIFIED
+torch-geometric,2.7.0,2.7.0,True,VERIFIED
+numpy,2.4.6,2.4.6,True,VERIFIED
+pandas,2.3.3,2.3.3,True,VERIFIED
+scipy,1.18.1,1.18.1,True,VERIFIED
+scikit-learn,1.9.1,1.9.1,True,VERIFIED
+networkx,3.7,3.7,True,VERIFIED
+pandapower,3.5.6,3.5.6,True,VERIFIED
+matplotlib,3.11.2,3.11.2,True,VERIFIED
+pyarrow,26.0.1,26.0.1,True,VERIFIED
+pytest,9.2.0,9.2.0,True,VERIFIED
+psutil,7.2.2,7.2.2,True,VERIFIED
+pillow,13.0.0,13.0.0,True,VERIFIED
+tqdm,4.70.1,4.70.1,True,VERIFIED

@@ -1,0 +1,2 @@
+partition,windows,intervals,assigned_departures,departures_with_state,satisfied_departures,departure_satisfaction_pct,unserved_arrivals,grid_charging_kWh,grid_discharge_kWh,renewable_injection_MWh,peak_reduction_vs_uncontrolled,carbon_tCO2,native_AC_scope,source_file,limitations
+frozen_test,53,5088,229683,229683,46035,20.042841655673254,35704,1949192.6712265504,8.289388971044708,141.4180910273955,,,representative snapshots only,33_Final_Result_Extraction/Figures_03_10_Results_Summary.json,Frozen test aggregate; do not mix with corrected validation or use for optimization.

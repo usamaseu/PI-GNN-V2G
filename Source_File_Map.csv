@@ -1,0 +1,18 @@
+repository_path,source_project_path,purpose
+src/pignn_v2g/,25A_Equation_Verification_and_Model_Integration/pignn_v2g/,"Equation-oriented model, graph, physics, accounting and loader source"
+tests/equations/,25A_Equation_Verification_and_Model_Integration/tests/,Copied source tests
+src/pignn_state/,25B_Dynamic_EV_State_Engine/pignn_state/,Individual EV state engine
+tests/state_engine/,25B_Dynamic_EV_State_Engine/tests/,Copied state-engine tests
+src/mask_aware_typed_model.py; src/sparse_bidirectional_projection.py,26_Master_Research_Completion/22F_Algorithm_Integration/,Typed candidate and sparse projection source
+src/integrated_pignn_objective.py; src/differentiable_native_powerflow.py,26A_Critical_Blocker_Resolution/,Integrated objective and differentiable electrical source
+scripts/training/,27_Temporal_Training/,"Generalized recurrent trainer, context builder, and supervisor"
+scripts/evaluation/,28_Model_Validation/,"Validation evaluator, finalizer and supervisor"
+scripts/comparisons/,30_Final_Experiments/,Reconstructed baseline/ablation source
+scripts/policies/,36_Final_Table_Based_Model/02_Optimization/,Point 30B reconstructed policy source
+scripts/results/,33_Final_Result_Extraction/,Extraction and plotting source
+results/frozen_test/,30_Final_Experiments/,Frozen test outputs; split-specific
+results/corrected_validation/,36_Final_Table_Based_Model/02_Optimization/,Corrected validation outputs; separate from frozen test
+results/consolidated/,36_Final_Table_Based_Model/05_Verification/Point30C_Final_Consistency/,Final tables and claim/figure mapping
+results/figures/,36_Final_Tables_and_Figures/Figures/,Existing final 17 figure assets
+models/Frozen_PI_GNN_V2G_Checkpoint.pt,30_Final_Experiments/Frozen_PI_GNN_V2G_Checkpoint.pt,Frozen 246-window checkpoint
+26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration/Integrated_Objective_One_Step_Checkpoint.pt,26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration/,Trainer bootstrap checkpoint dependency

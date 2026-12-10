@@ -1,0 +1,71 @@
+top_level_name,files,bytes,scope
+.pytest_cache,5,8306,directory recursive aggregate
+01_ACN_EV_Sessions,22,3396788,directory recursive aggregate
+02_CAISO_Load_Renewables,739,12693610,directory recursive aggregate
+03_CAISO_Electricity_Prices,378,279638971,directory recursive aggregate
+03_CAISO_Electricity_Prices.zip,1,21316311,root-level file
+04_NSRDB_Solar,340,439454330,directory recursive aggregate
+05_EPA_eGRID_Carbon,1,21213301,directory recursive aggregate
+05_Wind_Generation,1,3142216,directory recursive aggregate
+06_CEC_Energy_Almanac,4,6397067,directory recursive aggregate
+07_EPA_AVERT,1,1380953,directory recursive aggregate
+08_Grid_and_EV_Parameters,8,42962,directory recursive aggregate
+09_ACN_Simulator,130,925746,directory recursive aggregate
+10_Cleaned_Data,11,31203358,directory recursive aggregate
+11_PI_GNN_V2G_Pilot,17,680411,directory recursive aggregate
+12_PI_GNN_V2G_Training,70,11385051,directory recursive aggregate
+13_PI_GNN_V2G_MultiScenario,1481,55362640,directory recursive aggregate
+14_Battery_Degradation_Calibration,91,6858535612,directory recursive aggregate
+15_Final_Simulation_Configuration,24,333790,directory recursive aggregate
+16_Provisional_Simulation_Configuration,15,217432,directory recursive aggregate
+17_Data_Preprocessing_and_Synchronization,41,214476116,directory recursive aggregate
+18_Connected_Electrical_Network,25,289053291,directory recursive aggregate
+18A_Power_Flow_and_Fleet_Capacity_Validation,7470,275569450,directory recursive aggregate
+18B_Full_Year_Electrical_Validation,27,294858215,directory recursive aggregate
+19_EV_Fleet_and_Charging_Infrastructure,790,2809959539,directory recursive aggregate
+19A_EV_Fleet_Refinement_and_Integrity,45,107268115,directory recursive aggregate
+20_Dynamic_Heterogeneous_Graph,408,212641714,directory recursive aggregate
+21_Final_Data_Electrical_and_Graph_Readiness,43,7057676,directory recursive aggregate
+22_Battery_Calibration_Revalidation,67,11402795,directory recursive aggregate
+23_Reviewer_Battery_and_Fairness_Resolution,20,65547,directory recursive aggregate
+24_Final_Simulation_Configuration,27,333708,directory recursive aggregate
+24A_Configuration_Lock_and_Software_Readiness,25586,6261053455,directory recursive aggregate
+24B_GPU_Environment_Validation,47,133414,directory recursive aggregate
+25_PI_GNN_V2G_Model_Implementation,58,182164,directory recursive aggregate
+25A_Equation_Verification_and_Model_Integration,203,45753838,directory recursive aggregate
+25B_Dynamic_EV_State_Engine,53,30569679,directory recursive aggregate
+25C1_Full_Horizon_Projection_Verification,46,10897416,directory recursive aggregate
+25C_Coupled_Feasibility_Projection,62,54667166,directory recursive aggregate
+25D_Differentiable_Physics_Informed_Objective,33,70653,directory recursive aggregate
+26_Master_Research_Completion,51,613477,directory recursive aggregate
+26A_Critical_Blocker_Resolution,172,399593601,directory recursive aggregate
+27_Temporal_Training,36427,22026627864,directory recursive aggregate
+28_Model_Validation,271,695265225,directory recursive aggregate
+29_Scientific_Validation,4,1628121,directory recursive aggregate
+30_Final_Experiments,2494,5337609282,directory recursive aggregate
+31_Proposed_Model_Correction,49,76430285,directory recursive aggregate
+32_Model_Optimization,151,453666153,directory recursive aggregate
+33_Final_Result_Extraction,104,31954159,directory recursive aggregate
+34_Master_Result_Tables,13,287030,directory recursive aggregate
+35_Paper_to_Code_Consistency,5,143290,directory recursive aggregate
+36_Final_Table_Based_Model,184,36212945,directory recursive aggregate
+36_Final_Tables_and_Figures,28,11984438,directory recursive aggregate
+build_pi_gnn_v2g_pilot.py,1,7503,root-level file
+dataset.zip,1,131205337,root-level file
+dataset_inventory.csv,1,49881,root-level file
+download_caiso_2025.py,1,3315,root-level file
+download_caiso_7days.py,1,1627,root-level file
+download_caiso_full_2025.py,1,6486,root-level file
+download_caiso_prices.py,1,712,root-level file
+generate_step816_scenarios.py,1,8792,root-level file
+Original_Paper_Raw_Datasets,880,2487168006,directory recursive aggregate
+Original_Paper_Raw_Datasets.zip,1,154329381,root-level file
+PI_GNN_V2G_Parameter_Starter,9,48904,directory recursive aggregate
+PI_GNN_V2G_Parameter_Starter.zip,1,9839,root-level file
+PI_GNN_V2G_Step4_SOC_Package,5,141246,directory recursive aggregate
+PI_GNN_V2G_Step4_SOC_Package.zip,1,18594,root-level file
+PI_GNN_V2G_Step5_Projection_Package,2,7396,directory recursive aggregate
+PI_GNN_V2G_Step5_Projection_Package.zip,1,3443,root-level file
+process_solar_2025.py,1,2722,root-level file
+process_wind_2025.py,1,4033,root-level file
+run_pi_gnn_v2g_step5.py,1,6396,root-level file

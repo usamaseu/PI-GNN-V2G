@@ -1,0 +1,21 @@
+relative_path,required_for,included,notes
+01_ACN_EV_Sessions/,ACN preprocessing,no,External source records; obtain under ACN-Data portal terms
+02_CAISO_Load_Renewables/,CAISO profile processing,no,CAISO source data; no redistribution permission assumed
+03_CAISO_Electricity_Prices/,price-aware experiments,no,External market data; obtain independently
+04_NSRDB_Solar/,solar preprocessing,no,External NSRDB records; use official portal terms
+05_EPA_eGRID/,emissions factors,no,External EPA source file; cite exact release
+07_EPA_AVERT/,avoided-emissions context,no,External EPA tool/data; cite version
+17_Data_Preprocessing_and_Synchronization/Processed_SimBench_Scenario0/,date-aligned native profiles,no,Large derived profiles not included; reproducible mapping is provisional
+18_Connected_Electrical_Network/,native network mapping and transformer profiles,no,Project-specific mappings and profiles are not bundled
+18A_Power_Flow_and_Fleet_Capacity_Validation/Native_Pandapower_Network.json,native AC runs,no,Native network file intentionally excluded; obtain/rebuild from licensed SimBench inputs
+19_EV_Fleet_and_Charging_Infrastructure/EV_Fleet_20000.csv,individual EV states,no,Synthetic fleet; generated from project assumptions; not measured data
+19_EV_Fleet_and_Charging_Infrastructure/Synthetic_EV_Sessions_2025.csv,training/validation/test context,no,Generated session data (multi-GB); not redistributed
+19_EV_Fleet_and_Charging_Infrastructure/Station_Bus_Transformer_Mapping.csv,network mapping,no,Project-derived mappings; rebuild from network inputs
+20_Dynamic_Heterogeneous_Graph/Graph_Window_Manifest.csv,split-safe window selection,no,Required to enforce training/validation/test partition boundaries
+20_Dynamic_Heterogeneous_Graph/graph_window_loader.py,graph loading,no,Prepared graph window loader; must be restored/recreated
+20_Dynamic_Heterogeneous_Graph/Heterogeneous_Graph_Node_Inventory.csv,typed graph inputs,no,Required 453-node inventory
+20_Dynamic_Heterogeneous_Graph/Static_Edge_Attributes.csv,typed graph inputs,no,Required static typed topology and edge attributes
+Original_Paper_Raw_Datasets/PI_GNN_V2G_Original_Manuscript.pdf.pdf,equation/target source,no,Copyright/redistribution rights not established; supplied separately by rights holder
+configs/Technical_Development_Configuration.json,frozen development configuration,yes,Exact source bytes retained; hash recorded
+models/Frozen_PI_GNN_V2G_Checkpoint.pt,frozen model evaluation,yes,Hash recorded and matched to frozen test configuration
+26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration/Integrated_Objective_One_Step_Checkpoint.pt,training initialization,yes,Required by generalized trainer initialization; hash included in manifest

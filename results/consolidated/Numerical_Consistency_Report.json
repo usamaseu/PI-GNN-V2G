@@ -1,0 +1,26 @@
+{
+  "status": "CONSOLIDATED_WITH_POINT30B5_AC_PENDING",
+  "source_final_table_count": 20,
+  "master_rows_before": 260,
+  "master_rows_after": 265,
+  "original_manuscript_figure_count": 17,
+  "point30b4_native_ac_intervals": 96,
+  "point30b4_converged": 96,
+  "point30b4_peak_reduction_pct": 1.9970720590876818,
+  "point30b4_carbon_estimate_tCO2_day": 26.50103209989782,
+  "point30b4_carbon_reduction_pct": 0.004130431359390086,
+  "point30b4_voltage_overvoltage_bus_intervals": 7420,
+  "point30b5_schedule_changed_intervals": [
+    58,
+    59,
+    60,
+    61,
+    84
+  ],
+  "point30b5_native_ac_completed": 0,
+  "point30b5_screening_estimate_excluded_from_final_performance": true,
+  "frozen_test_results_kept_separate": true,
+  "table_generation": "automatic copy and source-derived append; standard-library CSV/JSON; no experiment execution",
+  "checks_passed": 10,
+  "checks_failed": 0
+}

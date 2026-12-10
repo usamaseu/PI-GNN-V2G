@@ -1,0 +1,30 @@
+{
+  "freeze_status": "FROZEN_FOR_FINAL_TESTING",
+  "checkpoint_source": "models/Frozen_PI_GNN_V2G_Checkpoint.pt",
+  "checkpoint_sha256": "a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0",
+  "technical_config_sha256": "e98ffc28aa9efd928101fb3a29e87f747a6b15143bd772d28972ca4cf8251a88",
+  "training_windows": 246,
+  "validation_windows": 44,
+  "validation_intervals": 4224,
+  "frozen_test_windows_expected": 53,
+  "frozen_test_accessed_before_freeze": false,
+  "model_selection": "one trained epoch; no convergence claim; no additional training planned",
+  "evaluation_protocol": {
+    "split": "test",
+    "intervals_per_window": 96,
+    "optimizer_updates": false,
+    "gradient_computation": false,
+    "normalization": "training-derived statistics only",
+    "checkpoint_frozen": true,
+    "metrics": "existing nine objective components plus physical outputs; fairness is not calculable until per-EV tariff/export/wear ledger is verified",
+    "native_ac": "representative snapshots only; no annual AC claim"
+  },
+  "unresolved_assumptions": [
+    "exploratory DEG-3 coefficients and NMC/graphite chemistry",
+    "hypothetical export compensation",
+    "provisional calendar mapping",
+    "one-epoch training limitation",
+    "per-EV matched terminal-energy fairness ledger incomplete"
+  ],
+  "technical_config_source": "configs/Technical_Development_Configuration.json"
+}

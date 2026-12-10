@@ -1,0 +1,41 @@
+{
+  "status": "DISPATCH_SCHEDULE_READY_NATIVE_AC_PENDING",
+  "point": "30B.5",
+  "requested_validation_window": "2025-09-22",
+  "frozen_test_accessed": false,
+  "model_training_started": false,
+  "completed_schedule_optimization": true,
+  "completed_point30b5_native_ac_intervals": 0,
+  "system_available_ram_before_runner_GiB": 2.485,
+  "system_available_ram_after_python_numeric_imports_GiB": 1.444,
+  "unchanged_required_ram_threshold_GiB": 2.3,
+  "latest_system_available_ram_after_final_check_GiB": 2.428,
+  "observed_runner_import_ram_delta_GiB": 1.041,
+  "estimated_prelaunch_ram_to_preserve_post_import_threshold_GiB": 3.341,
+  "estimated_additional_system_ram_needed_now_GiB": 0.913,
+  "failure": "Native AC stage deferred by unchanged 2.30 GiB RAM safety gate; streaming schedule generation succeeded.",
+  "preserved_inputs": [
+    "Point30B4 schedule",
+    "Point30B4 native AC 96-interval profile",
+    "Point30B2 incentive and battery accounting",
+    "SP15 FMM prices",
+    "EIA Region_CAL hourly carbon factors",
+    "fixed-Q transformer limits"
+  ],
+  "resume_command": "Not portable: requires external project datasets and original native AC environment; no resume execution is included in this repository.",
+  "resume_behavior": "Deterministically regenerate or preserve the candidate schedule, then skip native AC intervals already persisted in Point30B5_Changed_Interval_Native_AC.csv.",
+  "note": "No Point30B5 schedule or performance improvement is claimed. Point30B4 results remain the latest verified candidate.",
+  "candidate_schedule": "<local-project-root>\\36_Final_Table_Based_Model\\02_Optimization\\Point30B5_Joint_Optimization\\Point30B5_Joint_Dispatch_CorrectedUnits_2025-09-22.csv.gz",
+  "candidate_schedule_sha256": "92b58112799826353f9dfed51473470045a6b05f79715eabeb63677f1a78ad33",
+  "candidate_changed_intervals": [
+    58,
+    59,
+    60,
+    61,
+    84
+  ],
+  "shifted_energy_kWh": 1253.27,
+  "native_AC_block_reason": "blocked at lightweight pre-import RAM guard: 2.2229347229003906 GiB available vs estimated 3.341 GiB prelaunch requirement; no numeric frameworks or AC solver were loaded. Resume command is saved in Point30B5_Native_AC_Resume_Status.json.",
+  "Point30B5_final_status": "INCOMPLETE; use Point30B4 as best fully verified candidate",
+  "historical_pre_stream_import_failure": "Native AC stage deferred by unchanged 2.30 GiB RAM safety gate; streaming schedule generation succeeded."
+}

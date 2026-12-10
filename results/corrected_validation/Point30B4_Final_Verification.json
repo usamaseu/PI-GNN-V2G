@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETED_VALIDATION_DAY_ANALYSIS",
+  "date_utc": "2025-09-22",
+  "partition": "validation",
+  "frozen_test_accessed": false,
+  "native_AC": {
+    "B1_converged_intervals": 96,
+    "Point30B1_converged_intervals": 96,
+    "Point30B2_converged_intervals": 96,
+    "Point30B4_interval_records": 96,
+    "Point30B4_converged_intervals": 96,
+    "new_AC_solves": 2,
+    "reused_AC_intervals": 94
+  },
+  "schedule_integrity": {
+    "retimed_events": 47,
+    "retimed_export_kWh": 67.4715816,
+    "total_export_kWh_preserved": true,
+    "charging_energy_preserved": true,
+    "terminal_battery_energy_preserved": true,
+    "departure_satisfaction_preserved": true,
+    "SOC_power_exclusivity_eligibility_and_daily_limit_violations": 0
+  },
+  "targets": {
+    "peak_reduction_target_pct": 6.7,
+    "actual_peak_reduction_pct": 1.9970720590876816,
+    "peak_target_achieved": false,
+    "carbon_reduction_target_pct": 6.7,
+    "actual_estimated_carbon_reduction_pct": 0.004130431359390086,
+    "carbon_target_achieved": false,
+    "renewable_utilization_target_status": "NOT VERIFIABLE FROM AVAILABLE FIXED-INJECTION DATA"
+  },
+  "electrical_boundary": {
+    "transformer_overloads": 0,
+    "branch_overloads": 0,
+    "native_AC_convergence": true,
+    "native_full_operational_feasibility_rate_pct": 0.0,
+    "reason": "pre-existing bus overvoltage violations remain under native voltage limits; count not worsened by Point30B4 vs Point30B2"
+  },
+  "carbon_scope": "hourly EIA Region_CAL average consumed-electricity factor applied to positive native external-grid imports; estimated and not directly comparable to manuscript totals"
+}

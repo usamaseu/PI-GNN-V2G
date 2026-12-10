@@ -1,0 +1,113 @@
+PI-GNN-V2G GitHub Repository Audit
+===================================
+
+Repository folder: repository root (portable; see checkout path)
+Payload files (excluding the 3 audit-control files): 162
+Payload bytes (excluding Repository_Audit.txt, Repository_File_Inventory.csv, and SHA256SUMS.txt): 74145009
+Total size (MiB): 70.710
+Frozen checkpoint SHA-256: a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0
+Frozen checkpoint matches frozen test configuration: True
+Expected checkpoint SHA-256: a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0
+Technical configuration SHA-256: e98ffc28aa9efd928101fb3a29e87f747a6b15143bd772d28972ca4cf8251a88
+Technical configuration matches frozen checkpoint metadata: True
+
+Git hosting size review
+-----------------------
+Files >= 50 MiB: 0
+Files >= 100 MiB (GitHub single-file rejection threshold): 0
+Git LFS required for included files: No
+  models/Frozen_PI_GNN_V2G_Checkpoint.pt | 33207315 bytes (31.669 MiB)
+  26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration/Integrated_Objective_One_Step_Checkpoint.pt | 26533149 bytes (25.304 MiB)
+  results/figures/Figure_02.png | 3995219 bytes (3.810 MiB)
+  results/figures/Figure_01.png | 2433166 bytes (2.320 MiB)
+  results/figures/Figure_10.png | 692009 bytes (0.660 MiB)
+  results/figures/Figure_07.png | 619353 bytes (0.591 MiB)
+  results/figures/Figure_06.png | 598688 bytes (0.571 MiB)
+  results/figures/Figure_03.png | 591609 bytes (0.564 MiB)
+  results/figures/Figure_08.png | 569120 bytes (0.543 MiB)
+  results/figures/Figure_05.png | 484524 bytes (0.462 MiB)
+  results/figures/Figure_12.png | 413753 bytes (0.395 MiB)
+  results/figures/Figure_04.png | 399187 bytes (0.381 MiB)
+  results/figures/Figure_13.png | 365252 bytes (0.348 MiB)
+  results/figures/Figure_14.png | 318601 bytes (0.304 MiB)
+  results/figures/Figure_09.png | 318050 bytes (0.303 MiB)
+  results/figures/Figure_11.png | 308496 bytes (0.294 MiB)
+  results/corrected_validation/Native_AC_Interval_Results_With_Line_Loading.csv | 208862 bytes (0.199 MiB)
+  results/figures/Figure_15.png | 208529 bytes (0.199 MiB)
+  results/figures/Figure_16.png | 168966 bytes (0.161 MiB)
+  results/consolidated/Master_All_Results.csv | 164789 bytes (0.157 MiB)
+
+Integrity and portability checks
+---------------------------------
+Missing expected repository components: 0
+Hard-coded workstation paths found in text: 0
+Personal path/name markers found in text: 0
+Potential inline credential patterns found: 0
+
+Contents and data exclusions
+-----------------------------
+Included: source packages, recurrent training/context/supervision scripts, validation scripts, baseline/ablation reconstructions, Point 30B policy source, result post-processing scripts, frozen checkpoint, pinned direct requirements, selected frozen-test/corrected-validation/consolidated numerical outputs.
+Excluded: raw/restricted third-party datasets, generated 20,000-EV source/session records, full graph/fleet inputs, original copyrighted manuscript PDF, virtual environment, multi-gigabyte per-window training caches/logs, large dispatch/session parquet ledgers, temporary files and caches.
+The source workspace was inventoried by top-level project folder; its large inputs/artifacts were selectively curated rather than copied wholesale.
+Source workspace inventory: see Source_Project_Inventory.csv (top-level aggregate; 38_GitHub_Repository excluded from source scan).
+Source workspace scan: 70 top-level entries; 79254 files; 50218382289 bytes (46.770 GiB).
+Environment verification: see Environment_Version_Verification.csv for actual installed package versions versus the pinned requirements.
+
+Reproducibility status
+----------------------
+PARTIAL / data-dependent. The checkpoint and selected reported results are integrity-verifiable. CPU unit tests and syntax compilation were run during packaging. A clean rerun of training/evaluation requires reacquiring permitted source data, reconstructing generated fleet/graph/session artifacts, and preparing the documented relative layout. Not all large intermediate artifacts or a standalone frozen-test runner are included.
+Scientific limitations preserved: one training epoch; exploratory/unvalidated pack-level battery coefficients; incomplete reconstructed baselines/ablations and S7/S8; Point 30B.5 native AC pending; Point 30B.4 validation voltage violations; no claim of convergence, exact numerical reproduction, or full AC feasibility.
+
+Automated test evidence
+-----------------------
+Python source files in repository: 85
+Result/data CSV files in repository: 42
+Figure PNG files in repository: 17
+The packaging run executed 44 included CPU tests successfully (44 passed). Full data-dependent training and evaluation were not executed during repository preparation.
+
+Required components present:
+  README.md: YES
+  DATA_AVAILABILITY.md: YES
+  requirements.txt: YES
+  .gitignore: YES
+  src/pignn_v2g: YES
+  src/pignn_state: YES
+  scripts/training: YES
+  scripts/evaluation: YES
+  scripts/comparisons: YES
+  scripts/policies: YES
+  scripts/results: YES
+  models/Frozen_PI_GNN_V2G_Checkpoint.pt: YES
+  configs/Checkpoint_SHA256SUMS.txt: YES
+  results/frozen_test: YES
+  results/corrected_validation: YES
+  results/consolidated: YES
+  Source_Project_Inventory.csv: YES
+  Environment_Version_Verification.csv: YES
+
+Final folder structure (directories):
+  .
+  26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration
+  configs
+  docs
+  models
+  results/consolidated
+  results/corrected_validation
+  results/figures
+  results/frozen_test
+  scripts/comparisons
+  scripts/evaluation
+  scripts/policies/Point30B1_SOC_Improvement
+  scripts/policies/Point30B2_V2G_Improvement
+  scripts/policies/Point30B3_Electrical_Feasibility
+  scripts/policies/Point30B4_Peak_and_Environmental
+  scripts/policies/Point30B5_Joint_Optimization
+  scripts/preprocessing
+  scripts/results
+  scripts/training
+  src
+  src/pignn_state
+  src/pignn_v2g
+  tests/equations
+  tests/state_engine
+  tools

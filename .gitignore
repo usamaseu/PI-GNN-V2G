@@ -1,0 +1,39 @@
+# Python environments and generated caches
+.venv/
+venv/
+env/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+
+# Local datasets and generated large artifacts
+data/raw/
+data/cache/
+**/*_cache/
+*.tmp
+*.part
+*.lock
+*.log
+*.parquet.tmp
+
+# Local editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials and local secrets
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+*token*
+
+# Training outputs/checkpoints should be explicitly reviewed before adding.
+**/Latest_Model_Checkpoint.pt
+**/Generalized_Training_Checkpoint.pt
+**/optimizer_state*.pt

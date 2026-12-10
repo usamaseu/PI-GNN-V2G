@@ -1,0 +1,14 @@
+{
+  "status": "TEST_COMPLETE_53_WINDOWS",
+  "windows": 53,
+  "intervals": 5088,
+  "objective_mean": -0.08462731836639865,
+  "objective_sd": 0.011735844213305173,
+  "test_accessed": true,
+  "model_retrained": false,
+  "limitations": [
+    "one-epoch trained model",
+    "surrogate electrical outputs are not native AC verification",
+    "individual matched economic fairness remains uncomputed"
+  ]
+}

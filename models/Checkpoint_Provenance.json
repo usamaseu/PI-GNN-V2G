@@ -1,0 +1,11 @@
+{
+  "checkpoint": "models/Frozen_PI_GNN_V2G_Checkpoint.pt",
+  "sha256": "a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0",
+  "source_recorded_sha256": "a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0",
+  "source_configuration_sha256": "e98ffc28aa9efd928101fb3a29e87f747a6b15143bd772d28972ca4cf8251a88",
+  "training_windows": 246,
+  "validation_windows": 44,
+  "status": "frozen for final test evaluation; one training epoch; not convergence evidence",
+  "training_bootstrap_checkpoint": "26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration/Integrated_Objective_One_Step_Checkpoint.pt",
+  "training_bootstrap_sha256": "b73fddb90d99c126a742c9d3352c02945da86ab4f6e8493a67ca0c3a7b4e5a5d"
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pignn-v2g"
+version = "0.1.0"
+description = "Research implementation and selected reproducibility artifacts for PI-GNN-V2G"
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["mask_aware_typed_model", "sparse_bidirectional_projection", "integrated_pignn_objective", "differentiable_native_powerflow", "corrected_integrated_objective"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pignn_v2g*", "pignn_state*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

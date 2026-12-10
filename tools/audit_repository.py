@@ -14,6 +14,7 @@ EXPECTED = [
     "scripts/results", "models/Frozen_PI_GNN_V2G_Checkpoint.pt",
     "configs/Checkpoint_SHA256SUMS.txt", "results/frozen_test",
     "results/corrected_validation", "results/consolidated",
+    "results/figure_data", "results/tables",
     "Source_Project_Inventory.csv", "Environment_Version_Verification.csv",
 ]
 

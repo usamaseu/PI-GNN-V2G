@@ -2,9 +2,9 @@ PI-GNN-V2G GitHub Repository Audit
 ===================================
 
 Repository folder: repository root (portable; see checkout path)
-Payload files (excluding the 3 audit-control files): 162
-Payload bytes (excluding Repository_Audit.txt, Repository_File_Inventory.csv, and SHA256SUMS.txt): 74145009
-Total size (MiB): 70.710
+Payload files (excluding the 3 audit-control files): 187
+Payload bytes (excluding Repository_Audit.txt, Repository_File_Inventory.csv, and SHA256SUMS.txt): 62123977
+Total size (MiB): 59.246
 Frozen checkpoint SHA-256: a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0
 Frozen checkpoint matches frozen test configuration: True
 Expected checkpoint SHA-256: a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0
@@ -18,24 +18,24 @@ Files >= 100 MiB (GitHub single-file rejection threshold): 0
 Git LFS required for included files: No
   models/Frozen_PI_GNN_V2G_Checkpoint.pt | 33207315 bytes (31.669 MiB)
   26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration/Integrated_Objective_One_Step_Checkpoint.pt | 26533149 bytes (25.304 MiB)
-  results/figures/Figure_02.png | 3995219 bytes (3.810 MiB)
-  results/figures/Figure_01.png | 2433166 bytes (2.320 MiB)
-  results/figures/Figure_10.png | 692009 bytes (0.660 MiB)
-  results/figures/Figure_07.png | 619353 bytes (0.591 MiB)
-  results/figures/Figure_06.png | 598688 bytes (0.571 MiB)
-  results/figures/Figure_03.png | 591609 bytes (0.564 MiB)
-  results/figures/Figure_08.png | 569120 bytes (0.543 MiB)
-  results/figures/Figure_05.png | 484524 bytes (0.462 MiB)
-  results/figures/Figure_12.png | 413753 bytes (0.395 MiB)
-  results/figures/Figure_04.png | 399187 bytes (0.381 MiB)
-  results/figures/Figure_13.png | 365252 bytes (0.348 MiB)
-  results/figures/Figure_14.png | 318601 bytes (0.304 MiB)
-  results/figures/Figure_09.png | 318050 bytes (0.303 MiB)
-  results/figures/Figure_11.png | 308496 bytes (0.294 MiB)
   results/corrected_validation/Native_AC_Interval_Results_With_Line_Loading.csv | 208862 bytes (0.199 MiB)
-  results/figures/Figure_15.png | 208529 bytes (0.199 MiB)
-  results/figures/Figure_16.png | 168966 bytes (0.161 MiB)
   results/consolidated/Master_All_Results.csv | 164789 bytes (0.157 MiB)
+  scripts/preprocessing/build_point18_graph_dataset.py | 101598 bytes (0.097 MiB)
+  configs/Technical_Development_Configuration.json | 65665 bytes (0.063 MiB)
+  results/frozen_test/Frozen_Test_Objective_Components.csv | 62473 bytes (0.060 MiB)
+  results/figure_data/Figure_06_Data.csv | 58556 bytes (0.056 MiB)
+  scripts/preprocessing/finalize_point17_fleet.py | 54071 bytes (0.052 MiB)
+  results/figure_data/Figure_04_Data.csv | 47466 bytes (0.045 MiB)
+  scripts/training/train_temporal_pignn.py | 44258 bytes (0.042 MiB)
+  scripts/policies/Point30B2_V2G_Improvement/run_point30b2_v2g.py | 39818 bytes (0.038 MiB)
+  scripts/training/training_window_context_builder.py | 38258 bytes (0.036 MiB)
+  results/consolidated/Table_08_Departure_SOC_Service.csv | 34880 bytes (0.033 MiB)
+  results/consolidated/Manuscript_Claim_Verification.csv | 34510 bytes (0.033 MiB)
+  results/figure_data/Figure_09_Data.csv | 34417 bytes (0.033 MiB)
+  results/consolidated/Table_04_Overall_Model_Performance.csv | 33998 bytes (0.032 MiB)
+  results/tables/Table_08_Departure_SOC_Service.csv | 33727 bytes (0.032 MiB)
+  results/figure_data/Figure_10_Data.csv | 32733 bytes (0.031 MiB)
+  scripts/results/postprocess_figures_03_10.py | 32531 bytes (0.031 MiB)
 
 Integrity and portability checks
 ---------------------------------
@@ -61,8 +61,8 @@ Scientific limitations preserved: one training epoch; exploratory/unvalidated pa
 Automated test evidence
 -----------------------
 Python source files in repository: 85
-Result/data CSV files in repository: 42
-Figure PNG files in repository: 17
+Result/data CSV files in repository: 82
+Figure PNG files in repository: 0
 The packaging run executed 44 included CPU tests successfully (44 passed). Full data-dependent training and evaluation were not executed during repository preparation.
 
 Required components present:
@@ -82,6 +82,8 @@ Required components present:
   results/frozen_test: YES
   results/corrected_validation: YES
   results/consolidated: YES
+  results/figure_data: YES
+  results/tables: YES
   Source_Project_Inventory.csv: YES
   Environment_Version_Verification.csv: YES
 
@@ -93,8 +95,9 @@ Final folder structure (directories):
   models
   results/consolidated
   results/corrected_validation
-  results/figures
+  results/figure_data
   results/frozen_test
+  results/tables
   scripts/comparisons
   scripts/evaluation
   scripts/policies/Point30B1_SOC_Improvement

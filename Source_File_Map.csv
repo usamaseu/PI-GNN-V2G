@@ -13,6 +13,6 @@ scripts/results/,33_Final_Result_Extraction/,Extraction and plotting source
 results/frozen_test/,30_Final_Experiments/,Frozen test outputs; split-specific
 results/corrected_validation/,36_Final_Table_Based_Model/02_Optimization/,Corrected validation outputs; separate from frozen test
 results/consolidated/,36_Final_Table_Based_Model/05_Verification/Point30C_Final_Consistency/,Final tables and claim/figure mapping
-results/figures/,36_Final_Tables_and_Figures/Figures/,Existing final 17 figure assets
+results/figure_data/,40_Final_Result_Reconciliation/Figure_Wise_Numerical_Tables/,Normalized numerical source tables for manuscript Figures 1-17; raster figure images are not included.
 models/Frozen_PI_GNN_V2G_Checkpoint.pt,30_Final_Experiments/Frozen_PI_GNN_V2G_Checkpoint.pt,Frozen 246-window checkpoint
 26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration/Integrated_Objective_One_Step_Checkpoint.pt,26A_Critical_Blocker_Resolution/Actual_Execution_Results/Objective_Integration/,Trainer bootstrap checkpoint dependency

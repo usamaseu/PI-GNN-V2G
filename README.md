@@ -1,82 +1,106 @@
 # PI-GNN-V2G
 
-Code and selected result artifacts for **Physics-Informed Graph Learning for Scalable and Incentive-Aware Vehicle-to-Grid Dispatch**.
+Code and selected numerical artifacts for **Physics-Informed Graph Learning for Scalable and Incentive-Aware Vehicle-to-Grid Dispatch**.
 
-## Scope and interpretation
+## What this repository contains
 
-This repository is a curated reproduction package, not a claim that the reconstructed implementation is the original manuscript source code. It contains the typed graph/model code, state engine, training and validation entry points, selected baseline/ablation and Point 30B policy scripts, the frozen one-epoch checkpoint, and verified result tables. The original data payloads, intermediate caches, raw session records, virtual environment, and per-window training dumps are not included.
+This is a curated, reconstructed research implementation. It is not represented as the original manuscript's executed source code, and its results do not establish exact numerical reproduction. The repository includes model/state code, training and validation entry points, reconstructed comparator and policy scripts, a frozen checkpoint, selected outputs, 17 figure-wise numerical data tables, and 20 final result tables.
 
-The frozen test results and the later corrected validation experiments are stored separately under `results/frozen_test/` and `results/corrected_validation/`. Do not combine them as if they used the same model, policy, population, or evaluation scope. Point 30B.4 is the current fully native-AC-evaluated one-day validation policy; it is a reconstructed inference-time policy, not learned PI-GNN dispatch. Point 30B.5 is schedule-level only and its changed-interval native AC verification remains pending.
+Raster figure images are not included. The figure data CSVs and tables are numerical/source records, not replacement artwork. Figures 1–2 are conceptual and have a separate configuration/workflow context CSV.
 
-## Environment
+## Results map
 
-The recorded environment was Python 3.12.10, PyTorch 2.7.1+cu128, PyTorch Geometric 2.7.0, CUDA runtime 12.8, and an RTX 4060 Laptop GPU. Exact dependency versions are in `requirements.txt`. A CUDA-capable NVIDIA driver/device is required for GPU runs; CPU tests are also available.
+| Path | Contents | Interpretation |
+|---|---|---|
+| `results/frozen_test/` | Frozen evaluation, 53 windows / 5,088 intervals | Preserved frozen-test result; never use for tuning or model selection |
+| `results/corrected_validation/` | Corrected Point 30B validation outputs | Separate reconstructed validation policies; not matched to the learned checkpoint unless a file explicitly says so |
+| `results/consolidated/` | Master result table, claim verification, final candidate and pending registers | Cross-stage consolidation with scope/status retained |
+| `results/figure_data/` | `Figure_01_Data.csv`–`Figure_17_Data.csv`, index and context table | Manuscript values and available results with origins, conditions, units, status, and references |
+| `results/tables/` | `Table_01_...csv`–`Table_20_...csv`, index | Final numerical tables; copied from the project result package |
 
-Create an environment with Python 3.12, then install the pinned packages:
+Read the index and CSV status columns before interpreting any number. Original manuscript values are reported values, not independently reproduced measurements. Frozen-test, corrected-validation, reconstructed-policy, sensitivity, training, and unavailable entries remain distinguished. Non-comparable results are not evidence of improvement.
+
+Selected scope examples: the frozen test reports 46,035 satisfied departures out of 229,683 assigned departures (20.0428%) and 35,704 unserved arrivals. Point 30B.4 is a separate one-day corrected validation policy with 1,941/4,617 departures satisfied (42.0403%), 75.54 kWh V2G export, 1.9971% peak reduction against its B1 comparison, and 96/96 native AC convergence. The corrected validation still has voltage violations. These results are not a matched comparison. Point 30B.5's changed-schedule native AC verification is pending.
+
+## Data availability and licensing
+
+Read [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) before retrieving or sharing data. Raw ACN sessions, CAISO downloads, NSRDB/EPA/CEC source files, SimBench database contents, the generated 20,000-EV session data, and the original manuscript PDF are not included. Do not infer redistribution rights from the presence of derived aggregate result tables. Follow each source's current terms and attribution requirements. The project-generated 20,000-EV fleet is synthetic, not a measured population.
+
+The repository has no general open-source license grant for its research code or included checkpoint. Rights remain with their owners unless a separate license is provided.
+
+## Recorded software environment
+
+The recorded development environment used Python 3.12.10, PyTorch 2.7.1+cu128, PyTorch Geometric 2.7.0, CUDA runtime 12.8, and an RTX 4060 Laptop GPU. See `requirements.txt` and `Environment_Version_Verification.csv` for package details and verification provenance.
+
+For a compatible Python 3.12 environment:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install -e .
+& .\.venv\Scripts\python.exe -m pip install --upgrade pip
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+& .\.venv\Scripts\python.exe -m pip install -e .
 ```
 
-The PyTorch wheel index is specified in `requirements.txt`. Follow the official PyTorch installation instructions if the platform/driver requires a different compatible CUDA wheel; changing it means the environment no longer exactly matches the recorded run.
+The pinned PyTorch CUDA wheel requires a compatible NVIDIA driver. A CPU-only environment can run the included lightweight tests, but it is not the recorded GPU configuration.
 
-## Data preparation
+## Restoring data
 
-Read [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) before obtaining or sharing any data. This repository intentionally does **not** redistribute raw ACN session records, CAISO downloads, NSRDB/EPA/CEC data, SimBench database contents, generated 20,000-EV session records, or the original manuscript PDF. Obtain each source independently and comply with its current license/terms. The scripts expect the documented project-relative data layout (for example, `19_EV_Fleet_and_Charging_Infrastructure/`, `20_Dynamic_Heterogeneous_Graph/`, and `18_Connected_Electrical_Network/`). Keep the checkout as `PIGNN_V2G_ROOT` and restore those inputs at the same relative paths (a local junction/symlink to separately stored data is also suitable). No data download runs automatically.
+No download runs automatically. Use only sources and terms documented in [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md). Restore permitted local data in the project-relative layout expected by the loaders (including the documented fleet/infrastructure, graph, and electrical-network directories), or set `PIGNN_V2G_ROOT` to the compatible data/project root. Keep raw observations, synthetic fleet records, and mapped profiles clearly distinguished. The calendar mapping from historical SimBench profiles to 2025 is provisional, not measured 2025 feeder data.
 
-The generated 20,000-EV fleet is synthetic and project-specific. It must be regenerated only from the documented input data and preprocessing configuration; it is not a real observed fleet. Consult [docs/reproducibility.md](docs/reproducibility.md) for sequence, split, and mapping limitations.
+Preprocessing is data-dependent and does not reconstruct missing original manuscript inputs. Do not use frozen-test records to fit normalization, tune policies, choose checkpoints, or train.
 
-## Tests
+## Reproduction entry points
 
-From the repository root:
+Run commands from the repository root after restoring the required data and inspecting the relevant configuration. These commands can modify local output/checkpoint files; make a separate working copy first if preserving the distributed artifact state matters.
+
+Lightweight tests:
 
 ```powershell
 python -m pytest tests -q
 ```
 
-The tests cover equation primitives, typed graph/state plumbing, and sparse projection behavior. Dataset-dependent tests require the external data layout and are not represented as passing merely because the code imports.
-
-## Training and evaluation
-
-All training windows are partition-restricted by the graph manifest. Training is exploratory and uses the saved development configuration; it is not a production-trained converged model. With the required local data layout restored, an all-training run can be started as:
+Memory-gated training uses a one-window worker supervisor and the project's 2.30 GiB available-RAM launch gate:
 
 ```powershell
 $env:PIGNN_V2G_ROOT = (Get-Location).Path
-python scripts/training/train_generalized_temporal_pignn.py --all-training --device cuda:0
+python scripts/training/training_memory_supervisor.py --max-windows-per-worker 1 --min-available-ram-gib 2.30 --device cuda:0
 ```
 
-The generalized worker also supports `--date`, `--start`, and `--length`; see `python scripts/training/train_generalized_temporal_pignn.py --help`. Never pass validation/test windows to training. The one-window memory supervisor is intended for an existing, internally consistent resumable training state under `27_Temporal_Training/`; it is not seeded automatically from the frozen final checkpoint. The validation-only supervisor is:
+The supervisor resumes only a compatible existing training state; it does not seed training from the frozen final checkpoint. Read its status/checkpoint requirements before use. The lower-level worker supports `--date`, `--start`, `--length`, and `--device`; use only the permitted training partition for optimization.
+
+Validation uses the saved frozen checkpoint without optimizer updates. It requires the validation context data and writes results under the configured validation output directory:
 
 ```powershell
+$env:PIGNN_V2G_ROOT = (Get-Location).Path
 python scripts/evaluation/validation_memory_supervisor.py --min-available-ram-gib 2.30 --device cuda:0
 ```
 
-The original frozen checkpoint is `models/Frozen_PI_GNN_V2G_Checkpoint.pt`; verify it against `configs/Checkpoint_SHA256SUMS.txt` before evaluation. Its frozen-test summary is already provided. The validation evaluator in this curated source set is restricted to validation. A complete standalone frozen-test runner is not included; the frozen results are preserved as results, and a fresh test evaluation requires restoring the audited test-safe runner and partition data. Do not use test results for model selection.
+The repository preserves frozen-test results but does **not** include a standalone test-evaluation runner. Do not treat the validation supervisor as a test runner or access test data for model selection. A fresh test run requires the separately audited test-safe evaluator and frozen protocol.
 
-## Baselines, policies, and results
+Result post-processing scripts are in `scripts/results/`. They operate on available saved outputs; they cannot regenerate source datasets or missing experiments. B1–B8 and A1–A6 are reconstructed/incomplete to varying degrees; inspect `results/consolidated/Pending_Verification_Register.csv` and `Manuscript_Claim_Verification.csv` before making comparisons.
 
-`scripts/comparisons/` contains the manuscript comparator reconstructions and ablation runner. Their exact manuscript equivalence is not established; inspect each script/configuration and the accompanying status tables before execution. `scripts/policies/` contains Point 30B.1–30B.5 reconstructed policy/sensitivity code, with Point 30B.5 native AC pending. `scripts/results/` contains extraction and plotting scripts for already-produced artifacts; raw data needed to regenerate every figure/table is not bundled.
+## Reproducibility and known limitations
 
-The frozen test output reports 53 windows / 5,088 intervals and 20.0428% departure SOC satisfaction over 229,683 assigned departures, with 35,704 unserved arrivals. Point 30B.4 validation reports 42.0403% satisfaction for 1,941 / 4,617 departures on one validation day, 75.54 kWh V2G export, 1.9971% peak reduction against B1, 96/96 native AC convergence, and unresolved pre-existing bus overvoltage. These values are not matched comparisons and must not be presented as such. Full details, units, statuses and scope are in the CSV/JSON files under `results/`.
+- Training completed one epoch; convergence and robust generalization are not established.
+- Battery degradation coefficients, NMC/graphite chemistry, temperatures, tariffs and some incentive/economic settings are exploratory or hypothetical. Battery calibration validation failed.
+- Native AC evidence is limited to saved representative/validation scopes. Convergence is not equivalent to operational feasibility; Point 30B.4 voltage violations remain.
+- Renewable injections are fixed where reported; renewable injection alone does not establish renewable utilization or curtailment improvement.
+- Matched individual terminal-energy-adjusted benefit/fairness accounting is incomplete. Monetary comparisons must account for service and terminal battery energy.
+- S7/S8, several baselines/ablations, multi-epoch convergence, uncertainty response, individual high-adoption service and engineering-grade grid upgrade studies are incomplete or unavailable.
+- Manuscript headline values are comparison references, not targets to force. See the result indexes and claim verification records for exact scope and status.
 
-## Important limitations
+## Integrity
 
-- Training completed one epoch; this does not establish convergence or robust generalization.
-- Battery degradation coefficients and NMC/graphite pack chemistry are exploratory assumptions; calibration validation failed. They are not experimentally validated EV-pack parameters.
-- Prices, incentive payments, carbon factors, and calendar mapping include hypothetical/provisional assumptions. See result provenance before monetary/environmental interpretation.
-- Native AC evidence is representative/validation-scope only. The Point 30B.4 one-day run still has bus-voltage violations; zero transformer/branch overload does not establish full network feasibility.
-- Renewable injections in the reported experiments are fixed; curtailment/utilization improvement is unavailable where controllable renewable dispatch was not modeled.
-- B1–B8 and A1–A6 are incomplete reconstructed experiments; A1 was suspended. Equivalent dispatch among some comparator policies was observed and does not establish distinct learned behavior.
-- S7/S8 scenario requirements and full per-EV matched terminal-energy fairness remain incomplete.
-- The 17 manuscript figures and reported headline values are reproduction references, not guaranteed targets. See `results/consolidated/Manuscript_Claim_Verification.csv` and `Pending_Verification_Register.csv`.
+`SHA256SUMS.txt` covers repository payload and control documents other than itself, excludes `.git`, and follows the two-space `hash  relative/path` format. Verify or regenerate it with:
 
-## License
+```powershell
+python tools/verify_repository_checksums.py
+```
 
-No open-source license is asserted for this research code or the included checkpoint. Unless a separate license is added by the rights holder, all rights remain with the authors/owners. Third-party datasets retain their own terms; see [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md).
+To refresh the repository inventory, audit summary, and checksum manifest after intentional file changes:
 
-## Figure data and final tables
+```powershell
+python tools/audit_repository.py
+```
 
-Normalized numerical source tables for Figures 1–17 are in [`results/figure_data/`](results/figure_data/), with provenance and status in `Figure_Data_Index.csv`. The 20 final numerical tables are in [`results/tables/`](results/tables/). Manuscript-reported values are kept distinct from frozen-test and corrected-validation records; unavailable and non-comparable results remain labeled. No new experiments were run to prepare these tables.
+The audit also checks checkpoint/configuration provenance and expected repository components. Review its output before committing.

@@ -2,9 +2,9 @@ PI-GNN-V2G GitHub Repository Audit
 ===================================
 
 Repository folder: repository root (portable; see checkout path)
-Payload files (excluding the 3 audit-control files): 187
-Payload bytes (excluding Repository_Audit.txt, Repository_File_Inventory.csv, and SHA256SUMS.txt): 62123977
-Total size (MiB): 59.246
+Payload files (excluding the 3 audit-control files): 188
+Payload bytes (excluding Repository_Audit.txt, Repository_File_Inventory.csv, and SHA256SUMS.txt): 62141102
+Total size (MiB): 59.262
 Frozen checkpoint SHA-256: a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0
 Frozen checkpoint matches frozen test configuration: True
 Expected checkpoint SHA-256: a8681a4b63c0b0fa12f0c3c5f09941f870c42e378e5256eb839265ddb59550a0
@@ -60,7 +60,7 @@ Scientific limitations preserved: one training epoch; exploratory/unvalidated pa
 
 Automated test evidence
 -----------------------
-Python source files in repository: 85
+Python source files in repository: 86
 Result/data CSV files in repository: 82
 Figure PNG files in repository: 0
 The packaging run executed 44 included CPU tests successfully (44 passed). Full data-dependent training and evaluation were not executed during repository preparation.

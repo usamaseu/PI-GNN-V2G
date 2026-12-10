@@ -1,34 +1,73 @@
 # Reproducibility notes
 
-## Included source paths
+## Repository layout
 
-- `src/pignn_v2g/`: equation/model/graph/data-loader utilities from the Point 22 implementation.
-- `src/pignn_state/`: individual EV state engine.
-- `src/`: mask-aware typed model, sparse projection, differentiable native power-flow and objective modules.
-- `scripts/training/`: recurrent/generalized training, training-window context/reference builder and one-window supervisor.
-- `scripts/evaluation/`: validation-only evaluator and supervisor.
-- `scripts/comparisons/`: reconstructed baseline and ablation code.
-- `scripts/policies/`: later inference-time dispatch policy and electrical verification code.
-- `scripts/results/`: result extraction/figure post-processing.
+- `src/pignn_v2g/`, `src/pignn_state/`, and selected top-level modules contain the model, state, graph, physics, accounting, and projection implementation.
+- `scripts/training/` contains the recurrent trainer, window-context/reference utilities, and RAM-gated worker supervisor.
+- `scripts/evaluation/` contains validation-only evaluation and its supervisor.
+- `scripts/comparisons/` contains reconstructed comparator and ablation code.
+- `scripts/policies/` contains later reconstructed dispatch and electrical-verification policies.
+- `scripts/results/` contains post-processing for saved results.
+- `results/frozen_test/` is the frozen 53-window test result package.
+- `results/corrected_validation/` contains separate reconstructed corrected-policy validation results.
+- `results/consolidated/` contains the master result table and manuscript claim/status records.
+- `results/figure_data/` contains 17 normalized CSV data tables. Raster figure images are intentionally absent. `Figure_Data_Index.csv` records bundled supporting files and source provenance.
+- `results/tables/` contains the 20 final numerical tables. `Table_Data_Index.csv` identifies each in-repository table, its origin path, row count, and checksum.
 
-## Data and time mapping
+## What is and is not included
 
-The fleet of 20,000 registered EVs, 5,000 V2G-eligible EVs, 200 clusters, 200 logical stations, 2,000 ports and session-level state are synthetic or constructed project artifacts, not a measured fleet. ACN observations are source data; derived session profiles and expanded populations are not equivalent to a real 20,000-vehicle deployment. The SimBench calendar-to-2025 mapping is provisional (the documented workflow uses a historical month/day profile mapping), not an observed 2025 feeder trace.
+The figure and table CSVs preserve numerical values and report units, experimental conditions, result origin, verification status, and source references. A reference to a project-workspace source path identifies provenance; it does not mean that source file is included in this Git checkout. The table index's original source paths are also provenance references. See `DATA_AVAILABILITY.md` for the raw-data exclusions and terms.
 
-The train/validation/frozen-test windows are defined by the graph manifest. Reported totals are split-specific. The frozen test aggregate is preserved under `results/frozen_test/`; corrected Point 30B validation is a separate reconstructed policy result under `results/corrected_validation/`.
+Original manuscript-reported numbers, frozen-test measurements, corrected-validation results, reconstructed policies/sensitivities, training records, configuration checks, and unavailable results are different evidence classes. Do not merge scopes or interpret `Not comparable`, `Partially verified`, `Not reproduced`, or `Unavailable` as a successful reproduction. The 17 CSVs are figure-data tables, not image assets or digitized plot curves.
 
-## Checkpoint provenance
+The 20,000 registered EV fleet, 5,000 eligible EVs, cluster assignments, ports and session-level state are synthetic or constructed project artifacts, not a measured fleet. ACN observations are input data; expansion to 20,000 vehicles is not equivalent to observing that population. SimBench historical-to-2025 calendar mapping is provisional and is not an observed 2025 feeder trace.
 
-`models/Frozen_PI_GNN_V2G_Checkpoint.pt` is the checkpoint used by the frozen test run. SHA-256 is recorded in `configs/Checkpoint_SHA256SUMS.txt`. Its development technical configuration is copied exactly to preserve its recorded configuration hash. It represents one completed training epoch, not a converged model or exact numerical reproduction of the original manuscript’s executed code.
+## Environment and data preparation
 
-## Result boundaries
+The saved software environment is listed in `Environment_Version_Verification.csv` and pinned direct dependencies in `requirements.txt`. Prepare Python 3.12 as shown in the repository README. GPU training requires a compatible NVIDIA CUDA driver; CPU operation does not imply equivalence to the recorded GPU environment.
 
-- Frozen test: 53 windows / 5,088 intervals; departure satisfaction 46,035 / 229,683 = 20.0428%; assigned-session population. Frozen-test data has already been used only for the preserved final evaluation and is not available for further tuning.
-- Corrected validation: Point 30B.4 is one validation day (2025-09-22), with 96/96 native AC convergence; departure satisfaction 1,941 / 4,617 = 42.0403%. It is a reconstructed deadline/peak/V2G inference policy, not the learned checkpoint’s matched validation score.
-- Point 30B.5: candidate schedule was created, but changed-interval native AC verification did not complete; do not quote it as native-AC-verified performance.
+Read `DATA_AVAILABILITY.md` and check current source terms before obtaining any input. This repository does not include raw ACN, CAISO, NSRDB, EPA/CEC, or SimBench source data, generated fleet/session inputs, the original manuscript PDF, or all intermediate graph/window artifacts. No download is automatic. Restore permitted inputs in the project-relative paths expected by the loaders and point `PIGNN_V2G_ROOT` to that data/project root. Retain source versions and hashes and keep synthetic records distinct from observed data.
 
-Native AC convergence does not imply operational feasibility: voltage violations remained in the validation day. Fixed-Q screening and differentiable electrical surrogates are not equivalent to native AC power flow. Physical carbon and monetary fairness remain assumption/input dependent; do not convert dimensionless objective terms into physical units without verified scales.
+The project split records 246 training, 44 validation, and 53 frozen-test windows, with excluded windows noted in the source manifest. Do not fit transforms or select checkpoints using frozen-test results. The saved normalization is training-derived. Frozen-test results are already evaluated and must not be used for further tuning.
 
-## Known incomplete work
+## Safe reproduction sequence
 
-The battery calibration validation failed; DEG-3 coefficients, pack-scale NMC/graphite chemistry, temperature and degradation-cost parameters remain exploratory. Baselines/ablations are reconstructed and incomplete (A1 suspended); some policies produced equivalent dispatch after projection. S7/S8, matched individual terminal-energy fairness, full-year native AC validation, and multi-epoch convergence evidence remain unavailable. Original manuscript target values remain comparison references, not values to match artificially.
+Run from the repository root only after restoring the required data and reviewing configurations. Make a separate copy if you need to preserve the distributed artifacts. Keep the available-memory launch gate at 2.30 GiB or higher and use one-window workers for training:
+
+```powershell
+$env:PIGNN_V2G_ROOT = (Get-Location).Path
+python -m pytest tests -q
+python scripts/training/training_memory_supervisor.py --max-windows-per-worker 1 --min-available-ram-gib 2.30 --device cuda:0
+```
+
+The training supervisor resumes a compatible saved optimizer/model state; it does not initialize training from the frozen final checkpoint. The lower-level worker supports `--date`, `--start`, `--length`, and `--device`, but it should only be given permitted training intervals. Do not use validation or test intervals for optimizer updates.
+
+Validation is separate and must remain gradient-free with frozen weights:
+
+```powershell
+$env:PIGNN_V2G_ROOT = (Get-Location).Path
+python scripts/evaluation/validation_memory_supervisor.py --min-available-ram-gib 2.30 --device cuda:0
+```
+
+The validation supervisor is not a test evaluator. This curated repository preserves final frozen-test outputs but does not include a standalone test-safe execution runner. Do not run the validation worker on test dates or access test data for model selection.
+
+Post-processing scripts can summarize only the records that are available. They cannot recreate missing source observations, original baseline actions, ablation recipes, uncertainty laws, or grid-upgrade engineering data. Use `results/consolidated/Pending_Verification_Register.csv` and `Manuscript_Claim_Verification.csv` to see which claims are incomplete.
+
+## Checkpoints and interpretation
+
+`models/Frozen_PI_GNN_V2G_Checkpoint.pt` is the checkpoint associated with the saved frozen-test evaluation. Confirm it against `configs/Checkpoint_SHA256SUMS.txt`; `configs/Frozen_Test_Configuration.json` records the frozen state and configuration hashes. It reflects one completed training epoch, not a converged model or the manuscript's original executed code.
+
+Frozen test: 53 windows / 5,088 intervals; 46,035 of 229,683 assigned departures met the target (20.0428%), with 35,704 unserved arrivals. Corrected validation: Point 30B.4 is a separate one-day policy evaluation (2025-09-22), 1,941/4,617 departures (42.0403%) and 96/96 native AC convergence. These are not matched checkpoint comparisons. Point 30B.4 voltage violations remain. Point 30B.5's changed-interval native AC run is pending.
+
+Native AC convergence is not equivalent to operational feasibility. Fixed-Q screening and differentiable electrical surrogates are not native AC evidence. Physical emissions, renewable utilization, monetary benefits, and fairness depend on their stated data boundaries and assumptions. The battery calibration validation failed; DEG-3 parameters and pack chemistry remain exploratory. Baselines/ablations are incomplete reconstructions, S7/S8 are not complete, and one training epoch does not show convergence.
+
+## Refreshing repository indexes
+
+After intentional source or result-file changes, update the inventory, audit, and manifest with:
+
+```powershell
+python tools/audit_repository.py
+python tools/verify_repository_checksums.py
+```
+
+The checksum manifest uses `SHA256  relative/path`, excludes `.git` and excludes `SHA256SUMS.txt` itself. The audit script regenerates the repository file inventory and reports expected components and checkpoint provenance. Review all generated changes before committing. Numerical result files should not be edited as part of documentation maintenance.
